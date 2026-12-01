@@ -7,8 +7,9 @@ cp ./add-ssh.sh ~/scripts/
 
 # Homebrew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-# Reload bash to recognise homebrew.
-exec bash -l
+# Recognise homebrew in this shell. (`exec bash -l` would replace this script's
+# shell and silently stop everything below from running.)
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # wget
 brew install wget
@@ -33,10 +34,24 @@ brew install java11
 
 # Spark
 # Find the right version needed here: https://archive.apache.org/dist/spark/
-export SPARK_VERSION=3.2.1
-export HADOOP_VERSION=2.7
+export SPARK_VERSION=4.0.0
+export HADOOP_VERSION=3
 export SPARK_DIR=~/.spark/$SPARK_VERSION
 mkdir -p $SPARK_DIR
 wget https://archive.apache.org/dist/spark/spark-$SPARK_VERSION/spark-$SPARK_VERSION-bin-hadoop$HADOOP_VERSION.tgz -O $SPARK_DIR/spark.tgz
 tar -xzf $SPARK_DIR/spark.tgz -C $SPARK_DIR
 rm $SPARK_DIR/spark.tgz
+
+# uv (fast Python package manager; https://docs.astral.sh/uv/)
+brew install uv
+
+# Visual Studio Code
+brew install --cask visual-studio-code
+brew install docker
+
+# Podman (optional, drop-in alternative to Docker; https://podman.io/)
+brew install podman
+# On macOS, Podman runs containers inside a local VM; create and start it.
+# (Skip these two lines if a Podman machine already exists.)
+podman machine init
+podman machine start
