@@ -66,3 +66,18 @@ brew install azure-cli
 brew tap databricks/tap
 brew trust databricks/tap
 brew install databricks
+
+# OpenCode (https://opencode.ai)
+brew tap anomalyco/tap
+brew trust anomalyco/tap
+brew install anomalyco/tap/opencode-v2
+
+# peon-ping (Warcraft III voice notifications; https://github.com/PeonPing/peon-ping)
+brew tap PeonPing/tap
+brew trust PeonPing/tap
+brew install PeonPing/tap/peon-ping
+# peon-ping-setup auto-detects OpenCode; it needs ~/.config/opencode to exist
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+peon-ping-setup
+# Use the peasant sound pack
+peon packs use peasant
